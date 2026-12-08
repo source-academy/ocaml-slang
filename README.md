@@ -1,5 +1,7 @@
 # ocaml-slang
 
+Documentation: <https://docs.sourceacademy.org>.
+
 OCaml for [Source Academy](https://sourceacademy.org): the real OCaml toplevel, Menhir and ocamllex,
 compiled to the browser and run as a [conductor](https://github.com/source-academy/conductor)
 evaluator. First user: CS4212 (Compiler Design, NUS).
@@ -9,7 +11,7 @@ tracked in the GitHub project [ocaml-slang](https://github.com/orgs/source-acade
 
 ## Build
 
-You need [opam](https://opam.ocaml.org) and Node 24 with Corepack (the version in `.node-version`; see the [Node.js version](https://github.com/source-academy/documentation/blob/main/app/developer/node-version.md) page).
+You need [opam](https://opam.ocaml.org) and Node 24 with Corepack (the version in `.node-version`; see the [Node.js version](https://docs.sourceacademy.org/developer/node-version) page).
 
 ```sh
 opam switch create . --deps-only --locked --no-install   # OCaml 5.5.2 (once)
