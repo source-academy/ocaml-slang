@@ -9,7 +9,7 @@ tracked in the GitHub project [ocaml-slang](https://github.com/orgs/source-acade
 
 ## Build
 
-You need [opam](https://opam.ocaml.org) and Node 22 with Corepack.
+You need [opam](https://opam.ocaml.org) and Node 24 with Corepack (the version in `.node-version`; see the [Node.js version](https://github.com/source-academy/documentation/blob/main/app/developer/node-version.md) page).
 
 ```sh
 opam switch create . --deps-only --locked --no-install   # OCaml 5.5.2 (once)

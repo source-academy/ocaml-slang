@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "packageManager": "yarn@4.13.0",
+  "engines": {
+    "node": ">=24"
+  },
   "description": "OCaml for Source Academy: a conductor evaluator that runs the real OCaml toplevel",
   "license": "Apache-2.0",
   "author": {
@@ -32,7 +35,7 @@
     "@rollup/plugin-terser": "^1.0.0",
     "@rollup/plugin-typescript": "^12.1.2",
     "@types/jest": "^29.5.14",
-    "@types/node": "^22.0.0",
+    "@types/node": "^24.0.0",
     "ace-builds": "^1.45.2",
     "eslint": "^9.39.4",
     "eslint-config-prettier": "^10.1.8",
