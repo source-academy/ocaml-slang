@@ -24,7 +24,7 @@ jobs:
           deploy_key: ${{ secrets.DOCS_DEPLOY_SSH_KEY }}
           publish_dir: site
           external_repository: source-academy/docs.sourceacademy.org
-          publish_branch: master
+          publish_branch: main
           destination_dir: ocaml
           # keep what the other languages published
           keep_files: true
