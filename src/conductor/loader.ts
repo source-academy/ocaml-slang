@@ -45,20 +45,39 @@ export async function fetchScript(source: string): Promise<string> {
 }
 
 /**
- * Runs the script in the global scope, where the toplevel puts `globalThis.ocaml`. In a worker it is
- * started from a `blob:` URL, as the frontend starts the evaluator itself (the script is on another
- * origin, which `importScripts` could load too, but a blob needs no CORS and no second request). Where
- * there is no `importScripts` (Node), it runs as a function in the global scope, as in a browser (see {@link runInNode}).
+ * Whether `importScripts` works here: it does in a classic worker, but in a module worker (which is how the
+ * frontend starts evaluators) it exists and throws a `TypeError` when called. Called with no URL it loads
+ * nothing, so it is a harmless probe.
+ */
+function canImportScripts(scope: { importScripts?: (...urls: string[]) => void }): boolean {
+  if (typeof scope.importScripts !== "function") return false;
+  try {
+    scope.importScripts();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Runs the script in the global scope, where the toplevel puts `globalThis.ocaml`.
+ * - In a classic worker it is started from a `blob:` URL, as the frontend starts the evaluator itself (the
+ *   script is on another origin, which `importScripts` could load too, but a blob needs no CORS and no second request).
+ * - In a module worker there is no `importScripts`, so the script is evaluated by an indirect `eval`, which
+ *   runs it in the global scope as `importScripts` would.
+ * - Under Node it runs as a function in the global scope, as in a browser (see {@link runInNode}).
  */
 export function runScript(script: string): void {
-  const scope = globalThis as { importScripts?: (url: string) => void };
-  if (typeof scope.importScripts === "function" && typeof URL.createObjectURL === "function") {
+  const scope = globalThis as { importScripts?: (...urls: string[]) => void };
+  if (canImportScripts(scope) && typeof URL.createObjectURL === "function") {
     const url = URL.createObjectURL(new Blob([script], { type: "text/javascript" }));
     try {
-      scope.importScripts(url);
+      scope.importScripts!(url);
     } finally {
       URL.revokeObjectURL(url);
     }
+  } else if (typeof scope.importScripts === "function") {
+    (0, eval)(script);
   } else {
     runInNode(script);
   }
