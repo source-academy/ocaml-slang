@@ -25,8 +25,8 @@
   },
   "dependencies": {
     "@sourceacademy/common-autocomplete": "^0.0.1",
-    "@sourceacademy/conductor": "^0.8.3",
-    "@sourceacademy/runner-autocomplete": "^0.0.2"
+    "@sourceacademy/conductor": "^1.0.0",
+    "@sourceacademy/runner-autocomplete": "^0.1.0"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^28.0.3",

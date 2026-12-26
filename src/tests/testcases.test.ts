@@ -189,8 +189,9 @@ describe("the evaluator bundle runs under a conductor host in a Node worker thre
         // a Node worker has no addEventListener; the conduit sends message ports, which are transferred
         const link = {
           postMessage: (m: unknown, transfer: never) => worker.postMessage(m, transfer),
-          addEventListener: (_: string, f: (e: { data: unknown }) => void) =>
-            worker.on("message", data => f({ data })),
+          addEventListener: (type: string, f: (e: { data: unknown }) => void) => {
+            if (type === "message") worker.on("message", data => f({ data }));
+          },
         } as unknown as ILink;
         // (methods, not fields: the base class binds requestFile in its constructor)
         class Host extends BasicHostPlugin {
